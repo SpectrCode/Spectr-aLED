@@ -1,0 +1,121 @@
+/* QSS template for QWidget remnants (native dialogs, confirm dialogs).
+ * The base theme of the app is QML FluentWinUI3 + Theme.qml — this layer is
+ * auxiliary only (roadmap P3). tools/gen_theme.py substitutes token placeholder values and
+ * emits theme-dark.qss / theme-light.qss. Do not hardcode colors here. */
+
+* {
+    font-family: "Segoe UI", "Inter";
+    font-size: 13px;
+    color: @text-main@;
+    outline: none;
+}
+
+QDialog, QMessageBox, QFileDialog { background: @bg@; }
+
+QLabel { background: transparent; }
+
+QPushButton {
+    background: @bg-elevated@;
+    border: 1px solid @border@;
+    border-radius: @radius-md@px;
+    padding: 6px 14px;
+}
+QPushButton:hover { background: @bg-hover@; border-color: @accent@; }
+QPushButton:pressed { background: @border@; }
+QPushButton:disabled { color: @text-dim@; border-color: @bg-hover@; }
+QPushButton.default,
+QPushButton:checked {
+    background: @accent@;
+    color: @bg@;
+    border-color: @accent-hover@;
+}
+
+QLineEdit, QSpinBox, QDoubleSpinBox, QPlainTextEdit, QTextEdit {
+    background: @bg-elevated@;
+    border: 1px solid @border@;
+    border-radius: @radius-sm@px;
+    padding: 4px 8px;
+    selection-background-color: @accent@;
+    selection-color: @bg@;
+}
+QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus { border-color: @accent@; }
+QLineEdit:disabled { color: @text-dim@; background: @bg@; }
+
+QComboBox {
+    background: @bg-elevated@;
+    border: 1px solid @border@;
+    border-radius: @radius-sm@px;
+    padding: 4px 8px;
+}
+QComboBox:hover { border-color: @accent@; }
+QComboBox::drop-down { border: none; width: 20px; }
+QComboBox QAbstractItemView {
+    background: @bg-elevated@;
+    border: 1px solid @border@;
+    selection-background-color: @accent@;
+    selection-color: @bg@;
+}
+
+QCheckBox::indicator, QRadioButton::indicator {
+    width: 16px; height: 16px;
+    border: 1px solid @border@;
+    border-radius: @radius-sm@px;
+    background: @bg-elevated@;
+}
+QRadioButton::indicator { border-radius: 8px; }
+QCheckBox::indicator:checked, QRadioButton::indicator:checked {
+    background: @accent@;
+    border-color: @accent@;
+}
+
+QSlider::groove:horizontal { height: 4px; background: @border@; border-radius: 2px; }
+QSlider::sub-page:horizontal { background: @accent@; border-radius: 2px; }
+QSlider::handle:horizontal {
+    width: 14px; height: 14px; margin: -6px 0;
+    background: @text-main@; border-radius: 7px;
+}
+QSlider::handle:horizontal:hover { background: @accent-hover@; }
+
+QTabWidget::pane { border: 1px solid @border@; border-radius: @radius-md@px; }
+QTabBar::tab {
+    background: transparent;
+    padding: 6px 14px;
+    border-bottom: 2px solid transparent;
+    color: @text-dim@;
+}
+QTabBar::tab:selected { color: @text-main@; border-bottom-color: @accent@; }
+QTabBar::tab:hover { color: @text-main@; }
+
+QScrollBar:vertical { background: transparent; width: 10px; }
+QScrollBar::handle:vertical {
+    background: @border@; border-radius: 5px;
+    min-height: 28px; margin: 2px;
+}
+QScrollBar::handle:vertical:hover { background: @text-dim@; }
+QScrollBar::add-line, QScrollBar::sub-line { height: 0; }
+QScrollBar:horizontal { background: transparent; height: 10px; }
+QScrollBar::handle:horizontal {
+    background: @border@; border-radius: 5px;
+    min-width: 28px; margin: 2px;
+}
+
+QToolTip {
+    background: @bg-elevated@;
+    color: @text-main@;
+    border: 1px solid @border@;
+    padding: 4px 8px;
+}
+
+QMenu { background: @bg-elevated@; border: 1px solid @border@; }
+QMenu::item:selected { background: @accent@; color: @bg@; }
+
+QGraphicsView, QListView, QTreeView {
+    background: @bg@;
+    border: 1px solid @border@;
+}
+QHeaderView::section {
+    background: @bg-elevated@;
+    border: none;
+    border-bottom: 1px solid @border@;
+    padding: 4px;
+}

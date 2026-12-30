@@ -365,6 +365,10 @@ static bool g_use_separable = true;               // default: use separable 2-pa
 static ID3D11Buffer* g_outputBuffer = nullptr;
 static ID3D11UnorderedAccessView* g_uav = nullptr;
 static ID3D11ShaderResourceView* g_srv = nullptr;
+// SRV reuse cache: the duplication texture object + format the SRV was
+// built for (own AddRef on the texture keeps it alive for the cached view)
+static ID3D11Texture2D* g_srv_tex = nullptr;
+static DXGI_FORMAT g_srv_fmt = DXGI_FORMAT_UNKNOWN;
 static ID3D11Buffer* g_constBuffer = nullptr;
 static ID3D11Buffer* g_readback = nullptr;
 
@@ -1057,68 +1061,36 @@ DLL_EXPORT bool capture_frame()
     g_is_hdr = (desc.Format == DXGI_FORMAT_R16G16B16A16_FLOAT);
 
     // ===== SRV =====
-    safe_release(g_srv);
+    // Cache: DXGI duplication hands out the SAME texture object across
+    // frames, so the per-frame CreateShaderResourceView/Release churn is
+    // eliminated (a few us per frame, fewer allocations). The view is
+    // rebuilt only when the texture pointer or its format changes.
+    // An own AddRef keeps the viewed texture alive for the cached SRV.
+    if (!g_srv || g_srv_tex != tex || g_srv_fmt != desc.Format)
     {
+        safe_release(g_srv);
         D3D11_SHADER_RESOURCE_VIEW_DESC srvd = {};
         srvd.Format = desc.Format;
         srvd.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D;
         srvd.Texture2D.MipLevels = 1;
         g_device->CreateShaderResourceView(tex, &srvd, &g_srv);
+        if (g_srv_tex) g_srv_tex->Release();
+        g_srv_tex = g_srv ? tex : nullptr;
+        if (g_srv_tex) g_srv_tex->AddRef();
+        g_srv_fmt = g_srv ? desc.Format : DXGI_FORMAT_UNKNOWN;
     }
 
-    // ===== COORDINATE CACHE INVALIDATION =====
-    // If coord mode is "once", we need valid cache. Invalidate if src or dst changed.
-    // Use a snapshot of params under lock to avoid torn reads with set_shader_params.
+    // ===== COORDINATE CACHE: intentionally unused =====
+    // The legacy shader always samples with inline coord_mode = 0 here. The
+    // old CPU coord cache never uploaded successfully (a STAGING buffer cannot
+    // be mapped with MAP_WRITE_DISCARD -> Map failed -> cache stayed dirty),
+    // so the dispatch always fell back to inline coords and the CPU-computed
+    // cache was dead output. Skipping the per-frame compute_coord_cache() +
+    // 522 KB malloc/free is a pure CPU win with zero GPU change and
+    // bit-identical output; the separable path never reads the cache either.
+    // g_coord_mode / g_coord_dirty* remain set by the param APIs but the
+    // legacy dispatch's (dirty || !srv) guard keeps eff coord_mode = 0.
     params_lock_init();
-    params_lock();
-    int snap_coord_mode = g_coord_mode;
-    int snap_pixel_limit = g_pixel_limit;
-    bool snap_dirty1 = g_coord_dirty1;
-    bool snap_dirty2 = g_coord_dirty2;
-    params_unlock();
-
-    if (snap_coord_mode != 0)
-    {
-        // Stream 1: check if src or dst1 changed since last compute
-        if (snap_dirty1 ||
-            g_coord_last_src_w1 != src_w || g_coord_last_src_h1 != src_h)
-        {
-            if (g_dst_w > 0 && g_dst_h > 0 && g_coordStaging1 && g_coordBuf1)
-            {
-                if (upload_coord_cache(g_coordStaging1, g_coordBuf1,
-                    g_dst_w, g_dst_h, src_w, src_h, snap_pixel_limit))
-                {
-                    params_lock();
-                    g_coord_last_src_w1 = src_w;
-                    g_coord_last_src_h1 = src_h;
-                    g_coord_dirty1 = false;
-                    params_unlock();
-                }
-                // On failure: keep dirty=true so we retry next frame, and fall back below
-            }
-        }
-
-        // Stream 2
-        if (g_dst2_w > 0 && g_dst2_h > 0)
-        {
-            if (snap_dirty2 ||
-                g_coord_last_src_w2 != src_w || g_coord_last_src_h2 != src_h)
-            {
-                if (g_coordStaging2 && g_coordBuf2)
-                {
-                    if (upload_coord_cache(g_coordStaging2, g_coordBuf2,
-                        g_dst2_w, g_dst2_h, src_w, src_h, snap_pixel_limit))
-                    {
-                        params_lock();
-                        g_coord_last_src_w2 = src_w;
-                        g_coord_last_src_h2 = src_h;
-                        g_coord_dirty2 = false;
-                        params_unlock();
-                    }
-                }
-            }
-        }
-    }
 
     // ===== DISPATCH (stream 1) =====
     params_lock();
@@ -1128,6 +1100,8 @@ DLL_EXPORT bool capture_frame()
     int p_prec_accum = g_prec_accum;
     bool use_sep = g_use_separable && g_sep_cs1 && g_sep_cs2;
     params_unlock();
+
+    bool sep1_dispatched = false;   // true when pass 1 ran into g_sepBuf this frame
 
     if (use_sep)
     {
@@ -1180,6 +1154,7 @@ DLL_EXPORT bool capture_frame()
             g_context->CSSetUnorderedAccessViews(0, 1, nullUAV, nullptr);
 
             g_context->CopyResource(g_readback, g_outputBuffer);
+            sep1_dispatched = true;
         }
         else
         {
@@ -1249,7 +1224,55 @@ DLL_EXPORT bool capture_frame()
         bool use_sep2 = g_use_separable && g_sep_cs1 && g_sep_cs2;
         params_unlock();
 
-        if (use_sep2)
+        // When stream 2 has the same dst height as stream 1, its vertical
+        // pass 1 output is a function of (src_w, src_h, dst_h, pixel_limit,
+        // prec_*) only - all identical to stream 1's pass 1 (single global
+        // param set, same source texture). Reuse stream 1's intermediate
+        // buffer and dispatch only pass 2: bit-exact, halves the heavy
+        // vertical pass. Falls back to the dedicated 2-pass path otherwise.
+        bool share_pass1 = use_sep2 && sep1_dispatched && g_sepSRV &&
+                           g_dst2_h == g_dst_h &&
+                           g_sepBuf_src_w == src_w && g_sepBuf_dst_h == g_dst_h &&
+                           p_pixel_limit == p2_pixel_limit &&
+                           p_prec_weights == p2_prec_weights &&
+                           p_prec_color == p2_prec_color &&
+                           p_prec_accum == p2_prec_accum;
+
+        if (share_pass1)
+        {
+            // ---- STREAM 2 PASS 2 ONLY (vertical pass reused from stream 1) ----
+            D3D11_MAPPED_SUBRESOURCE cm2;
+            if (SUCCEEDED(g_context->Map(g_constBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &cm2)))
+            {
+                Params p2 = {};
+                p2.src_w = src_w;
+                p2.src_h = src_h;
+                p2.dst_w = g_dst2_w;
+                p2.dst_h = g_dst2_h;
+                p2.pixel_limit = p2_pixel_limit;
+                p2.coord_mode = 0;
+                p2.prec_weights = p2_prec_weights;
+                p2.prec_color = p2_prec_color;
+                p2.prec_accum = p2_prec_accum;
+                p2.pad0 = 0; p2.pad1 = 0;
+                memcpy(cm2.pData, &p2, sizeof(Params));
+                g_context->Unmap(g_constBuffer, 0);
+            }
+
+            g_context->CSSetShader(g_sep_cs2, nullptr, 0);
+            g_context->CSSetShaderResources(0, 1, &g_sepSRV);
+            g_context->CSSetUnorderedAccessViews(0, 1, &g_uav2, nullptr);
+            g_context->CSSetConstantBuffers(0, 1, &g_constBuffer);
+            g_context->Dispatch((g_dst2_w + 7) / 8, (g_dst2_h + 7) / 8, 1);
+
+            ID3D11ShaderResourceView* nullSRV[1] = { nullptr };
+            ID3D11UnorderedAccessView* nullUAV[1] = { nullptr };
+            g_context->CSSetShaderResources(0, 1, nullSRV);
+            g_context->CSSetUnorderedAccessViews(0, 1, nullUAV, nullptr);
+
+            g_context->CopyResource(g_readback2, g_outputBuffer2);
+        }
+        else if (use_sep2)
         {
             // ---- SEPARABLE 2-PASS (stream 2) ----
             ensure_sep_buffers(src_w, g_dst2_h, &g_sepBuf2, &g_sepUAV2, &g_sepSRV2,
@@ -1386,6 +1409,35 @@ DLL_EXPORT void set_capture_fps(int fps)
 
 // ============================================================
 
+// Milliseconds until the fps limiter allows the next capture.
+// 0 = adaptive (no limit) or already allowed. Lets callers sleep instead
+// of busy-spinning capture_frame() while the limiter rejects frames.
+DLL_EXPORT double fps_limit_wait_ms()
+{
+    LONG fps = g_max_fps;
+    if (fps <= 0)
+        return 0.0;
+
+    fps_limit_init_once();
+    if (g_freq.QuadPart == 0 || !g_last_capture_tick_valid)
+        return 0.0;
+
+    LARGE_INTEGER now;
+    QueryPerformanceCounter(&now);
+
+    LONGLONG min_interval = g_freq.QuadPart / fps;
+    if (min_interval <= 0)
+        min_interval = 1;
+
+    LONGLONG elapsed = now.QuadPart - g_last_capture_tick.QuadPart;
+    if (elapsed >= min_interval)
+        return 0.0;
+
+    return (double)(min_interval - elapsed) * 1000.0 / (double)g_freq.QuadPart;
+}
+
+// ============================================================
+
 DLL_EXPORT bool copy_frame(float* dst, int max_bytes)
 {
     if (!g_readback)
@@ -1497,6 +1549,7 @@ DLL_EXPORT void shutdown_capture()
     safe_release(g_uav);
     safe_release(g_uav2);
     safe_release(g_srv);
+    safe_release(g_srv_tex);
     safe_release(g_outputBuffer);
     safe_release(g_outputBuffer2);
     safe_release(g_readback);

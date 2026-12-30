@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.benchmarks/
+
+# Build outputs
+build/cmake-dll/
+build/Spectr_aLED/
+dist/
+Spectr_aLED_Setup.exe
+
+# Native DLL build outputs (sources *.cpp/*.h/CMakeLists.txt are tracked)
+dll/*.dll
+dll/*.obj
+dll/*.lib
+dll/*.exp
+
+# Scratch / session files
+_probe/
+mapping_data.json

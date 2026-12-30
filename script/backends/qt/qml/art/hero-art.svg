@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 160" width="420" height="160">
+  <defs>
+    <linearGradient id="ray" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7aa2f7" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#7aa2f7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ray2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7dcfff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#7dcfff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="strip" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#24283b"/>
+      <stop offset="1" stop-color="#414868"/>
+    </linearGradient>
+  </defs>
+  <rect x="18" y="128" width="384" height="10" rx="5" fill="url(#strip)" stroke="#777c9e" stroke-width="1" stroke-opacity=".6"/>
+  <g>
+    <circle cx="42"  cy="133" r="4.6" fill="#7aa2f7"/>
+    <circle cx="78"  cy="133" r="4.6" fill="#9db8ff"/>
+    <circle cx="114" cy="133" r="4.6" fill="#7dcfff"/>
+    <circle cx="150" cy="133" r="4.6" fill="#bb9af7"/>
+    <circle cx="186" cy="133" r="4.6" fill="#7aa2f7"/>
+    <circle cx="222" cy="133" r="4.6" fill="#9ece6a"/>
+    <circle cx="258" cy="133" r="4.6" fill="#e0af68"/>
+    <circle cx="294" cy="133" r="4.6" fill="#f7768e"/>
+    <circle cx="330" cy="133" r="4.6" fill="#bb9af7"/>
+    <circle cx="366" cy="133" r="4.6" fill="#7aa2f7"/>
+  </g>
+  <g opacity=".9">
+    <path d="M42 128 C 60 92, 150 78, 232 52" stroke="url(#ray)"  stroke-width="3" fill="none"/>
+    <path d="M114 128 C 140 96, 210 84, 296 64" stroke="url(#ray2)" stroke-width="3" fill="none"/>
+    <path d="M186 128 C 200 100, 250 92, 330 76" stroke="url(#ray)" stroke-width="2.4" fill="none"/>
+    <path d="M258 128 C 268 106, 300 100, 356 88" stroke="url(#ray2)" stroke-width="2.4" fill="none"/>
+    <path d="M330 128 C 336 112, 352 108, 386 98" stroke="url(#ray)" stroke-width="2" fill="none"/>
+  </g>
+  <g fill="none" stroke="#7aa2f7" stroke-opacity=".5" stroke-width="1.4">
+    <circle cx="210" cy="80" r="34" stroke-dasharray="3 7"/>
+    <circle cx="210" cy="80" r="54" stroke-dasharray="3 10" stroke-opacity=".28"/>
+    <circle cx="210" cy="80" r="74" stroke-dasharray="3 13" stroke-opacity=".14"/>
+  </g>
+</svg>

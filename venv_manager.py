@@ -371,39 +371,51 @@ def install_requirements(python_cmd):
 
 
 def check_dll():
-    """Check if DLL file exists"""
-    dll_path = os.path.join(SCRIPT_DIR, "dll", "capture_bridge.dll")
-    
-    if os.path.exists(dll_path):
-        print_ok(f"DLL file found: {dll_path}")
+    """Check if DLL files exist and build them via build_dlls_cmake.bat if not built yet"""
+    dll_dir = os.path.join(SCRIPT_DIR, "dll")
+    required_dlls = ["capture_bridge.dll", "spectr_proc.dll"]
+
+    missing = [name for name in required_dlls
+               if not os.path.exists(os.path.join(dll_dir, name))]
+
+    if not missing:
+        print_ok(f"DLL files found: {', '.join(required_dlls)}")
         return True
-    else:
-        print_info(f"DLL file not found: {dll_path}")
-        
-        build_script = os.path.join(SCRIPT_DIR, "dll", "buildDLL.bat")
-        if os.path.exists(build_script):
-            print_info("Attempting to build DLL...")
-            
-            # Change to dll directory and run the build script
-            original_dir = os.getcwd()
-            try:
-                os.chdir(os.path.join(SCRIPT_DIR, "dll"))
-                result = subprocess.run(["buildDLL.bat"], 
-                                      shell=True, capture_output=True, text=True, timeout=300)
-                
-                if result.returncode == 0 and os.path.exists(dll_path):
-                    print_ok("DLL built successfully!")
-                    return True
-                else:
-                    print_error("Failed to build DLL. Check the buildDLL.bat file")
-                    
-            except Exception as e:
-                print_error(f"Error building DLL: {e}")
-            finally:
-                os.chdir(original_dir)
-        else:
-            print_error("buildDLL.bat not found! Place capture_bridge.dll in the dll\\ folder")
-        
+
+    print_info("DLL file(s) not found: " + ", ".join(missing))
+
+    build_script = os.path.join(SCRIPT_DIR, "build_dlls_cmake.bat")
+    if not os.path.exists(build_script):
+        print_error("build_dlls_cmake.bat not found! Build the DLLs manually or place them in the dll\\ folder")
+        return False
+
+    print_info("Building DLLs via build_dlls_cmake.bat (this may take a few minutes)...")
+    print("-" * 50)
+
+    try:
+        # The bat resolves all paths from its own location (%~dp0), cwd is irrelevant
+        result = subprocess.run(f'"{build_script}"',
+                                cwd=SCRIPT_DIR, shell=True, timeout=600)
+        print("-" * 50)
+
+        still_missing = [name for name in required_dlls
+                         if not os.path.exists(os.path.join(dll_dir, name))]
+
+        if result.returncode == 0 and not still_missing:
+            print_ok("DLLs built successfully!")
+            return True
+
+        print_error("Failed to build DLLs via build_dlls_cmake.bat"
+                    + (": " + ", ".join(still_missing) + " still missing" if still_missing else ""))
+        return False
+
+    except subprocess.TimeoutExpired:
+        print("-" * 50)
+        print_error("DLL build timed out (600s).")
+        return False
+    except Exception as e:
+        print("-" * 50)
+        print_error(f"Error building DLLs: {e}")
         return False
 
 

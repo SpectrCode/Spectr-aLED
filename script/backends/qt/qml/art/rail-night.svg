@@ -1,0 +1,352 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="232" height="960" viewBox="0 0 480 1920" role="img" aria-labelledby="title desc">
+  <title id="title">Зимняя ночь у горного озера</title>
+  <desc id="desc">Детализированная векторная иллюстрация: лунная зимняя ночь, заснеженные горы и хвойный лес, тёплый деревянный домик на берегу и замёрзшее озеро с отражением луны.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.12" y2="1">
+      <stop offset="0" stop-color="#050b18"/>
+      <stop offset=".34" stop-color="#101d36"/>
+      <stop offset=".7" stop-color="#203755"/>
+      <stop offset="1" stop-color="#314c68"/>
+    </linearGradient>
+    <radialGradient id="skyGlow" cx="72%" cy="18%" r="56%">
+      <stop offset="0" stop-color="#7896bd" stop-opacity=".23"/>
+      <stop offset=".55" stop-color="#526f98" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#293c5c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="aurora" x1="0" y1="0" x2="1" y2=".2">
+      <stop offset="0" stop-color="#5cc4bb" stop-opacity="0"/>
+      <stop offset=".44" stop-color="#80d4c8" stop-opacity=".12"/>
+      <stop offset=".72" stop-color="#9abce0" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#5cc4bb" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="moonHalo">
+      <stop offset="0" stop-color="#fff3d0" stop-opacity=".56"/>
+      <stop offset=".25" stop-color="#f5dfb1" stop-opacity=".24"/>
+      <stop offset=".62" stop-color="#c4c9cc" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#d8dff0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moonFace" cx="34%" cy="28%" r="76%">
+      <stop offset="0" stop-color="#fff9e8"/>
+      <stop offset=".66" stop-color="#f0e6ca"/>
+      <stop offset="1" stop-color="#c9c4b5"/>
+    </radialGradient>
+    <linearGradient id="mountainFar" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#657b9c"/>
+      <stop offset=".42" stop-color="#405675"/>
+      <stop offset="1" stop-color="#253c59"/>
+    </linearGradient>
+    <linearGradient id="mountainNear" x1="0" y1="0" x2=".3" y2="1">
+      <stop offset="0" stop-color="#405675"/>
+      <stop offset="1" stop-color="#192e49"/>
+    </linearGradient>
+    <linearGradient id="snowFace" x1="0" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#f1f5fa"/>
+      <stop offset=".48" stop-color="#c9d8e9"/>
+      <stop offset="1" stop-color="#8fa9c7"/>
+    </linearGradient>
+    <linearGradient id="treeBack" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#294a4b"/>
+      <stop offset="1" stop-color="#102c35"/>
+    </linearGradient>
+    <linearGradient id="treeFront" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4b766b"/>
+      <stop offset=".55" stop-color="#2d5852"/>
+      <stop offset="1" stop-color="#173940"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4c596a"/>
+      <stop offset="1" stop-color="#202d40"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2=".2">
+      <stop offset="0" stop-color="#4a3024"/>
+      <stop offset=".45" stop-color="#795035"/>
+      <stop offset="1" stop-color="#3d2a25"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2=".12" y2="1">
+      <stop offset="0" stop-color="#90b2c8"/>
+      <stop offset=".18" stop-color="#6f99b6"/>
+      <stop offset=".48" stop-color="#496f91"/>
+      <stop offset=".78" stop-color="#365a7d"/>
+      <stop offset="1" stop-color="#263f63"/>
+    </linearGradient>
+    <radialGradient id="iceMoonGlow" cx="50%" cy="0%" r="86%">
+      <stop offset="0" stop-color="#fff1ca" stop-opacity=".32"/>
+      <stop offset=".28" stop-color="#c5e3eb" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#86b8d2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shoreSnow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5f7fa"/>
+      <stop offset="1" stop-color="#a9bfd2"/>
+    </linearGradient>
+    <linearGradient id="terraceSnow" gradientUnits="userSpaceOnUse" x1="0" y1="1190" x2="0" y2="1325">
+      <stop offset="0" stop-color="#cfdde8"/>
+      <stop offset=".45" stop-color="#a9c0d1"/>
+      <stop offset="1" stop-color="#8ba7bf"/>
+    </linearGradient>
+    <linearGradient id="snowReflection" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0cf" stop-opacity=".56"/>
+      <stop offset="1" stop-color="#d6e8ef" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="windowGlow">
+      <stop offset="0" stop-color="#ffcf7e" stop-opacity=".58"/>
+      <stop offset=".5" stop-color="#ffad53" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#ffad53" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur24" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="24"/></filter>
+    <filter id="blur8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/><feOffset dy="8" result="o"/><feComponentTransfer><feFuncA type="linear" slope=".32"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="lakeClip"><path d="M0 1320 C72 1302 133 1324 207 1312 C296 1298 374 1320 480 1304 V1920 H0Z"/></clipPath>
+    <clipPath id="sceneClip"><rect width="480" height="1920"/></clipPath>
+    <g id="pine">
+      <path d="M0 -286 C-9 -259 -22 -237 -39 -215 C-22 -220 -15 -213 -27 -194 C-48 -174 -65 -149 -85 -119 C-59 -128 -48 -120 -65 -101 C-92 -78 -111 -50 -130 -18 C-99 -30 -82 -24 -99 -4 C-112 9 -123 14 -134 17 L134 17 C123 14 112 9 99 -4 C82 -24 99 -30 130 -18 C111 -50 92 -78 65 -101 C48 -120 59 -128 85 -119 C65 -149 48 -174 27 -194 C15 -213 22 -220 39 -215 C22 -237 9 -259 0 -286Z" fill="url(#treeFront)" stroke="#315d55" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M0 -277 C-8 -247 -20 -228 -35 -211 C-22 -211 -17 -205 -28 -190 C-49 -165 -63 -145 -77 -124 C-53 -130 -45 -122 -61 -105 C-83 -82 -102 -56 -117 -26 C-91 -36 -79 -29 -94 -8" fill="none" stroke="#63877c" stroke-width="5.5" stroke-linecap="round" opacity=".45"/>
+      <path d="M0 -277 C8 -247 20 -228 35 -211 C22 -211 17 -205 28 -190 C49 -165 63 -145 77 -124 C53 -130 45 -122 61 -105 C83 -82 102 -56 117 -26 C91 -36 79 -29 94 -8" fill="none" stroke="#081f2a" stroke-width="5" stroke-linecap="round" opacity=".42"/>
+      <path d="M0 -286 L0 17" stroke="#132f31" stroke-width="7" opacity=".75"/>
+      <path d="M0 -282 C-7 -254 -20 -233 -37 -216 M-23 -193 C-42 -171 -61 -145 -82 -119 M-62 -101 C-82 -78 -104 -48 -126 -17 M0 -282 C7 -254 20 -233 37 -216 M23 -193 C42 -171 61 -145 82 -119 M62 -101 C82 -78 104 -48 126 -17" fill="none" stroke="#78918d" stroke-width="2.6" stroke-linecap="round" opacity=".34"/>
+      <path d="M0 -284 C-5 -270 -10 -258 -17 -247 M-39 -215 C-27 -218 -19 -213 -24 -204 M-27 -194 C-42 -180 -53 -165 -62 -151 M-85 -119 C-68 -125 -59 -123 -65 -113 M-65 -101 C-83 -83 -95 -67 -105 -49 M-130 -18 C-112 -26 -102 -24 -106 -14 M0 -284 C5 -270 10 -258 17 -247 M39 -215 C27 -218 19 -213 24 -204 M27 -194 C42 -180 53 -165 62 -151 M85 -119 C68 -125 59 -123 65 -113 M65 -101 C83 -83 95 -67 105 -49 M130 -18 C112 -26 102 -24 106 -14" fill="none" stroke="#edf4f3" stroke-width="4.8" stroke-linecap="round" opacity=".78"/>
+      <path d="M-13 -249 Q0 -257 13 -249 M-32 -207 Q-20 -215 -8 -207 M8 -207 Q20 -215 32 -207 M-54 -157 Q-40 -166 -26 -157 M26 -157 Q40 -166 54 -157 M-78 -110 Q-61 -119 -44 -110 M44 -110 Q61 -119 78 -110 M-104 -56 Q-87 -65 -70 -56 M70 -56 Q87 -65 104 -56" fill="none" stroke="#f4f7f5" stroke-width="3.6" stroke-linecap="round" opacity=".63"/>
+      <path d="M-126 -18 Q-112 -25 -98 -19 M98 -19 Q112 -25 126 -18" fill="none" stroke="#f2f5f4" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#sceneClip)">
+    <!-- Deep winter sky -->
+    <rect width="480" height="1920" fill="url(#sky)"/>
+    <rect width="480" height="1020" fill="url(#skyGlow)"/>
+    <path d="M-70 315 C70 225 105 360 225 285 S405 210 550 290 L550 405 C390 325 327 430 217 383 S58 392 -70 465Z" fill="url(#aurora)" filter="url(#blur24)"/>
+    <path d="M-50 345 C70 290 130 365 226 320 S400 275 525 328" fill="none" stroke="#93d5d0" stroke-width="24" stroke-linecap="round" opacity=".045" filter="url(#blur24)"/>
+    <path d="M-30 420 C65 365 125 420 222 382 S395 350 510 395" fill="none" stroke="#8eb6dc" stroke-width="14" stroke-linecap="round" opacity=".05" filter="url(#blur24)"/>
+
+    <!-- Moonlight -->
+    <circle cx="351" cy="218" r="145" fill="url(#moonHalo)"/>
+    <circle cx="351" cy="218" r="57" fill="#f5e8c9" opacity=".08" filter="url(#blur8)"/>
+    <circle cx="351" cy="218" r="43" fill="url(#moonFace)"/>
+    <path d="M327 190 C337 177 352 175 362 181 C352 186 350 195 352 203 C344 211 332 205 327 190Z" fill="#d5cfbd" opacity=".46"/>
+    <path d="M365 220 C378 213 388 225 383 237 C377 248 366 245 361 237Z" fill="#c9c4b5" opacity=".42"/>
+    <ellipse cx="338" cy="239" rx="7" ry="4" fill="#d4ccba" opacity=".38"/>
+    <circle cx="351" cy="218" r="41" fill="none" stroke="#fff7e4" stroke-width="1.6" opacity=".55"/>
+
+    <!-- Stars: crisp points with a few larger glints -->
+    <g fill="#e7f0fb">
+      <circle cx="42" cy="88" r="2.2" opacity=".8"/><circle cx="94" cy="166" r="1.5" opacity=".65"/><circle cx="161" cy="72" r="1.8" opacity=".75"/>
+      <circle cx="220" cy="145" r="1.3" opacity=".58"/><circle cx="273" cy="87" r="1.5" opacity=".65"/><circle cx="425" cy="102" r="2" opacity=".8"/>
+      <circle cx="452" cy="277" r="1.4" opacity=".58"/><circle cx="39" cy="294" r="1.4" opacity=".6"/><circle cx="128" cy="360" r="1.5" opacity=".55"/>
+      <circle cx="196" cy="275" r="1.1" opacity=".5"/><circle cx="286" cy="355" r="1.2" opacity=".5"/><circle cx="427" cy="390" r="1.5" opacity=".55"/>
+      <circle cx="70" cy="451" r="1.1" opacity=".45"/><circle cx="165" cy="490" r="1.5" opacity=".4"/><circle cx="386" cy="468" r="1.1" opacity=".45"/>
+      <circle cx="28" cy="548" r="1.4" opacity=".42"/><circle cx="244" cy="525" r="1" opacity=".42"/><circle cx="447" cy="567" r="1.3" opacity=".42"/>
+    </g>
+    <g stroke="#edf4fc" stroke-width="1.5" stroke-linecap="round" opacity=".72">
+      <path d="M161 58V86 M147 72H175"/><path d="M425 88V116 M411 102H439"/><path d="M94 153V179 M81 166H107" opacity=".55"/>
+    </g>
+
+    <!-- Distant mountain wall -->
+    <path d="M-24 906 L35 708 L76 774 L138 590 L180 693 L238 501 L292 667 L352 548 L400 675 L446 602 L506 810 L506 1120 L-24 1120Z" fill="url(#mountainFar)"/>
+    <!-- Mountain shadow planes -->
+    <path d="M238 501 L292 667 L265 646 L248 603 L231 650 L210 684 L220 604Z" fill="#2b405e"/>
+    <path d="M352 548 L400 675 L373 651 L358 612 L340 657 L326 682 L337 601Z" fill="#263c59"/>
+    <path d="M138 590 L180 693 L155 670 L143 640 L124 688 L111 702 L124 635Z" fill="#314762"/>
+    <path d="M446 602 L506 810 L474 771 L456 719 L433 757 L418 778 L430 697Z" fill="#263b57"/>
+    <path d="M35 708 L76 774 L48 764 L30 800 L14 815 L22 759Z" fill="#2b405d"/>
+    <!-- Snow caps and gullies -->
+    <path d="M238 501 L217 565 L230 555 L239 570 L250 548 L263 567 L272 591 L258 574 L245 584 L235 568 L222 582 L210 579Z" fill="url(#snowFace)"/>
+    <path d="M352 548 L332 596 L344 587 L352 601 L362 584 L376 602 L389 631 L372 610 L359 618 L349 604 L337 615 L325 612Z" fill="url(#snowFace)"/>
+    <path d="M138 590 L122 633 L133 625 L140 640 L149 627 L161 650 L171 676 L155 654 L143 660 L136 647 L124 657 L116 652Z" fill="url(#snowFace)"/>
+    <path d="M446 602 L431 646 L441 638 L448 653 L459 639 L473 666 L486 697 L469 674 L457 681 L447 665 L435 678 L427 671Z" fill="url(#snowFace)"/>
+    <path d="M35 708 L22 741 L32 734 L38 748 L48 738 L60 757 L68 776 L53 759 L42 765 L35 752 L24 762 L17 755Z" fill="url(#snowFace)"/>
+    <g fill="none" stroke="#e8f0f6" stroke-width="3" opacity=".45">
+      <path d="M232 587 L220 646 L229 676 L214 729 L221 757"/><path d="M253 586 L268 635 L259 675 L278 722"/>
+      <path d="M348 622 L338 671 L348 702 L333 746"/><path d="M365 618 L382 668 L371 706 L390 746"/>
+      <path d="M132 663 L123 703 L132 736 L119 775"/><path d="M154 659 L166 701 L156 733 L172 770"/>
+    </g>
+    <g fill="none" stroke="#172d48" stroke-width="4" opacity=".3">
+      <path d="M200 694 L187 754 L194 807 L181 859 L190 902"/><path d="M286 695 L300 751 L290 806 L307 864"/>
+      <path d="M404 716 L414 767 L402 816 L419 868"/><path d="M70 793 L81 837 L72 880"/>
+    </g>
+
+    <!-- Lower ridges, atmospheric layers -->
+    <path d="M-20 964 C44 899 93 932 143 890 C194 846 238 908 285 876 C339 839 401 911 500 866 V1210 H-20Z" fill="#293f59"/>
+    <path d="M-20 964 C44 899 93 932 143 890 C194 846 238 908 285 876 C339 839 401 911 500 866" fill="none" stroke="#879bb2" stroke-width="3" opacity=".23"/>
+    <path d="M-20 1060 C45 1004 109 1038 172 989 C235 941 292 1003 352 966 C405 934 451 981 500 963 V1270 H-20Z" fill="#1b3549"/>
+    <path d="M-20 1060 C45 1004 109 1038 172 989 C235 941 292 1003 352 966 C405 934 451 981 500 963" fill="none" stroke="#6f8a9e" stroke-width="2" opacity=".24"/>
+
+    <!-- Far forest silhouettes -->
+    <g fill="#183b3e" opacity=".88">
+      <path d="M-8 1190 L14 1018 L36 1190Z M25 1190 L50 1002 L75 1190Z M67 1190 L88 1032 L109 1190Z M105 1190 L128 1007 L151 1190Z M146 1190 L167 1027 L188 1190Z M184 1190 L207 1000 L230 1190Z M224 1190 L246 1025 L268 1190Z M267 1190 L290 1008 L313 1190Z M309 1190 L333 1030 L357 1190Z M352 1190 L375 1004 L398 1190Z M394 1190 L417 1028 L440 1190Z M433 1190 L455 1008 L477 1190Z"/>
+    </g>
+    <g fill="#244b4b" opacity=".8">
+      <path d="M-12 1230 L8 1085 L29 1230Z M18 1230 L39 1068 L60 1230Z M54 1230 L76 1095 L98 1230Z M92 1230 L114 1072 L136 1230Z M129 1230 L150 1096 L171 1230Z M169 1230 L191 1065 L213 1230Z M211 1230 L233 1096 L255 1230Z M250 1230 L272 1072 L294 1230Z M292 1230 L314 1096 L336 1230Z M333 1230 L355 1065 L377 1230Z M374 1230 L396 1095 L418 1230Z M415 1230 L437 1072 L459 1230Z M450 1230 L473 1090 L496 1230Z"/>
+    </g>
+
+    <!-- Cabin glow behind the house -->
+    <ellipse cx="244" cy="1128" rx="155" ry="126" fill="#ffb85e" opacity=".16" filter="url(#blur24)"/>
+    <ellipse cx="246" cy="1152" rx="82" ry="58" fill="url(#windowGlow)" filter="url(#blur8)"/>
+
+    <!-- Wooden cabin, set into the snowy clearing -->
+    <g filter="url(#softShadow)">
+      <!-- chimney and smoke -->
+      <path d="M294 1012 L316 1012 L316 1070 L294 1070Z" fill="#3a3e4b"/>
+      <path d="M299 1014 L305 1014 L305 1068 L299 1068Z" fill="#687381" opacity=".55"/>
+      <path d="M291 1008 L319 1008 L319 1018 L291 1018Z" fill="#c9d2db"/>
+      <g fill="none" stroke="#c8d5df" stroke-width="8" stroke-linecap="round" opacity=".18">
+        <path d="M307 996 C288 978 322 967 307 947"/><path d="M319 982 C337 966 316 951 330 936"/>
+      </g>
+      <!-- roof silhouette -->
+      <path d="M151 1084 L245 1010 L344 1081 L337 1097 L245 1033 L159 1102Z" fill="#1c2d40"/>
+      <path d="M155 1081 L245 1008 L343 1080 L324 1088 L245 1030 L173 1091Z" fill="url(#roof)"/>
+      <path d="M145 1086 L245 1004 L352 1080 L343 1091 L245 1024 L156 1097Z" fill="#d9e3e8"/>
+      <path d="M159 1086 L245 1018 L337 1083 L324 1082 L245 1037 L171 1094Z" fill="#f4f6f4" opacity=".92"/>
+      <path d="M160 1091 L245 1028 L341 1092" fill="none" stroke="#9aaebe" stroke-width="3" opacity=".75"/>
+      <!-- log walls -->
+      <path d="M176 1086 L245 1038 L324 1087 L324 1200 L176 1200Z" fill="url(#wood)"/>
+      <path d="M176 1086 L245 1038 L245 1200 L176 1200Z" fill="#503727" opacity=".55"/>
+      <path d="M245 1038 L324 1087 L324 1200 L245 1200Z" fill="#6c472f" opacity=".52"/>
+      <g fill="none" stroke="#2e2524" stroke-width="3" opacity=".72">
+        <path d="M176 1108 L324 1108 M176 1130 L324 1130 M176 1152 L324 1152 M176 1174 L324 1174 M176 1196 L324 1196"/>
+        <path d="M245 1041 L245 1198"/>
+      </g>
+      <g fill="none" stroke="#a8784e" stroke-width="2" opacity=".35">
+        <path d="M183 1111 L237 1111 M183 1133 L237 1133 M183 1155 L237 1155 M183 1177 L237 1177"/>
+        <path d="M253 1111 L316 1111 M253 1133 L316 1133 M253 1155 L316 1155 M253 1177 L316 1177"/>
+      </g>
+      <!-- window glow and window -->
+      <rect x="193" y="1102" width="35" height="43" rx="2" fill="#ffbd65" opacity=".24" filter="url(#blur8)"/>
+      <rect x="198" y="1105" width="28" height="37" fill="#201f27" stroke="#342b2a" stroke-width="4"/>
+      <rect x="202" y="1109" width="20" height="29" fill="#f7b75e"/>
+      <path d="M202 1110 L222 1110 L222 1120 Q213 1118 202 1124Z" fill="#ffe3a0" opacity=".65"/>
+      <path d="M212 1109 V1138 M202 1124 H222" stroke="#473126" stroke-width="3"/>
+      <rect x="285" y="1110" width="23" height="32" fill="#241f25" stroke="#382e2a" stroke-width="4"/>
+      <rect x="289" y="1114" width="15" height="24" fill="#e9a653"/>
+      <path d="M296.5 1114 V1138 M289 1126 H304" stroke="#493328" stroke-width="2.4"/>
+      <!-- door, steps, handle -->
+      <rect x="245" y="1112" width="31" height="88" fill="#30251f" stroke="#251e1b" stroke-width="4"/>
+      <rect x="250" y="1117" width="21" height="78" fill="#513728"/>
+      <path d="M253 1122 V1190 M267 1122 V1190" stroke="#876044" stroke-width="1.6" opacity=".6"/>
+      <circle cx="266" cy="1160" r="2.3" fill="#e2bd7e"/>
+      <path d="M239 1200 L283 1200 L290 1212 L232 1212Z" fill="#8b9bab"/>
+      <path d="M233 1213 L289 1213" stroke="#edf3f4" stroke-width="4"/>
+      <!-- snow along eaves and log joints -->
+      <path d="M169 1093 Q189 1081 208 1072 Q226 1060 245 1047 Q267 1064 287 1075 Q313 1087 338 1094" fill="none" stroke="#edf3f5" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+      <path d="M177 1099 Q190 1093 202 1085 M281 1080 Q301 1088 318 1100" fill="none" stroke="#b9cbd6" stroke-width="2" opacity=".8"/>
+      <g fill="#e9f0f3" opacity=".92"><circle cx="183" cy="1092" r="3"/><circle cx="207" cy="1077" r="2.5"/><circle cx="289" cy="1078" r="3"/><circle cx="333" cy="1094" r="2.8"/></g>
+      <!-- wood pile -->
+      <g stroke="#34251f" stroke-width="2"><path d="M324 1180 L353 1180 L353 1200 L324 1200Z" fill="#66452f"/><path d="M329 1173 L359 1173 L359 1193 L329 1193Z" fill="#785036"/><path d="M324 1180 L324 1200 M353 1180 L353 1200" fill="none"/></g>
+      <g fill="#cfb18a"><ellipse cx="329" cy="1183" rx="4" ry="5"/><ellipse cx="354" cy="1176" rx="4" ry="5"/></g>
+    </g>
+
+    <!-- Snowy bank wrapping around the clearing -->
+    <!-- Opaque snow terrace: meets the cabin base and buries the far treeline so nothing floats -->
+    <path d="M-20 1226 C40 1224 96 1220 150 1212 C170 1206 188 1198 210 1196 C226 1194 240 1204 258 1211 C274 1214 284 1205 300 1198 C314 1194 324 1195 338 1196 C352 1197 360 1200 366 1205 C392 1216 424 1226 452 1224 C474 1222 490 1218 500 1215 L500 1376 L-20 1376Z" fill="url(#terraceSnow)"/>
+    <!-- Bank lip: lit crest over a soft cool shadow -->
+    <path d="M-20 1240 C40 1238 96 1234 150 1226 C170 1220 188 1212 210 1210 C226 1208 240 1218 258 1225 C274 1228 284 1219 300 1212 C314 1208 324 1209 338 1210 C352 1211 360 1214 366 1219 C392 1230 424 1240 452 1238 C474 1236 490 1232 500 1229" fill="none" stroke="#7e9ab1" stroke-width="7" opacity=".35"/>
+    <path d="M-20 1233 C40 1231 96 1227 150 1219 C170 1213 188 1205 210 1203 C226 1201 240 1211 258 1218 C274 1221 284 1212 300 1205 C314 1201 324 1202 338 1203 C352 1204 360 1207 366 1212 C392 1223 424 1233 452 1231 C474 1229 490 1225 500 1222" fill="none" stroke="#dce8eb" stroke-width="8" opacity=".48"/>
+    <!-- Wind-swept drift contours echoing the ice ripples -->
+    <path d="M-20 1262 C52 1250 120 1256 190 1246 C260 1237 330 1250 400 1242 C440 1238 472 1244 500 1240" fill="none" stroke="#ffffff" stroke-width="3" opacity=".26"/>
+    <path d="M-20 1270 C52 1258 120 1264 190 1254 C260 1245 330 1258 400 1250 C440 1246 472 1252 500 1248" fill="none" stroke="#7f9cb3" stroke-width="3" opacity=".3"/>
+    <path d="M92 1272 Q118 1265 144 1273 T196 1268 M186 1262 Q212 1255 238 1263 T290 1260" fill="none" stroke="#b7d0de" stroke-width="1.6" opacity=".4"/>
+    <!-- Snow bumps and capped pebbles, matching the foreground shrub language -->
+    <g fill="#eef3f4" opacity=".8">
+      <path d="M182 1244 Q204 1226 223 1245 Q205 1239 182 1244Z"/>
+      <path d="M300 1240 Q323 1223 344 1242 Q322 1236 300 1240Z"/>
+      <path d="M132 1270 Q150 1256 166 1271 Q150 1266 132 1270Z"/>
+    </g>
+    <g>
+      <path d="M152 1276 L170 1262 L190 1268 L196 1283 L154 1285Z" fill="#4c6577"/>
+      <path d="M153 1276 L170 1262 L189 1268 L176 1270 L164 1274Z" fill="#e2ecf0"/>
+      <path d="M296 1262 L312 1250 L330 1255 L336 1268 L298 1270Z" fill="#46637a"/>
+      <path d="M297 1262 L312 1250 L329 1255 L316 1257 L305 1260Z" fill="#e2ecf0"/>
+    </g>
+    <path d="M-20 1318 C41 1286 90 1305 153 1288 C220 1270 266 1302 323 1280 C394 1258 441 1290 500 1250 L500 1370 L-20 1370Z" fill="url(#shoreSnow)"/>
+    <path d="M0 1328 C71 1301 111 1320 166 1303 C231 1286 287 1312 339 1292 C396 1274 440 1294 480 1274" fill="none" stroke="#ffffff" stroke-width="4" opacity=".7"/>
+    <g fill="#eef3f4" opacity=".85"><path d="M20 1295 Q42 1274 61 1296 Q43 1290 20 1295Z"/><path d="M372 1283 Q399 1264 421 1287 Q398 1280 372 1283Z"/><path d="M113 1310 Q135 1293 153 1310 Q135 1306 113 1310Z"/></g>
+
+    <!-- Foreground trees framing the cabin, but leaving its silhouette visible -->
+    <g opacity=".97">
+      <use xlink:href="#pine" transform="translate(15 1340) scale(.78)"/>
+      <use xlink:href="#pine" transform="translate(84 1326) scale(.55)" opacity=".9"/>
+      <use xlink:href="#pine" transform="translate(458 1340) scale(.83)"/>
+      <use xlink:href="#pine" transform="translate(397 1332) scale(.58)" opacity=".92"/>
+    </g>
+    <!-- Small snow-covered shrubs and rocks -->
+    <g>
+      <path d="M90 1327 Q101 1305 115 1324 Q128 1301 143 1324 Q155 1310 168 1328Z" fill="#315451"/>
+      <path d="M88 1324 Q102 1314 115 1320 Q129 1312 143 1320 Q155 1317 169 1326" fill="none" stroke="#e8f0f1" stroke-width="5" stroke-linecap="round"/>
+      <path d="M310 1324 Q323 1302 338 1322 Q349 1307 365 1327Z" fill="#294a4b"/>
+      <path d="M308 1322 Q323 1312 338 1318 Q350 1314 366 1327" fill="none" stroke="#edf3f2" stroke-width="4" stroke-linecap="round"/>
+      <path d="M38 1350 L58 1333 L79 1341 L86 1358 L40 1361Z" fill="#506b7b"/>
+      <path d="M39 1350 L58 1333 L78 1341 L65 1342 L52 1346Z" fill="#e4edf0"/>
+      <path d="M382 1354 L400 1338 L421 1346 L429 1362 L385 1365Z" fill="#496778"/>
+      <path d="M383 1354 L400 1338 L420 1346 L407 1347 L395 1351Z" fill="#e4edf0"/>
+    </g>
+
+    <!-- Frozen lake -->
+    <path d="M0 1320 C72 1302 133 1324 207 1312 C296 1298 374 1320 480 1304 V1920 H0Z" fill="url(#ice)"/>
+    <g clip-path="url(#lakeClip)">
+      <rect x="0" y="1300" width="480" height="620" fill="url(#iceMoonGlow)"/>
+      <ellipse cx="351" cy="1373" rx="100" ry="48" fill="#fff0cc" opacity=".13" filter="url(#blur24)"/>
+      <!-- soft reflected moon path -->
+      <path d="M321 1320 C342 1370 334 1422 355 1470 C374 1513 346 1563 362 1608 C375 1643 351 1680 372 1728" fill="none" stroke="url(#snowReflection)" stroke-width="52" stroke-linecap="round" opacity=".48" filter="url(#blur8)"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M305 1350 Q351 1343 392 1354" stroke="#f9edcf" stroke-width="6" opacity=".24"/>
+        <path d="M326 1380 Q352 1374 382 1382 M311 1401 Q348 1392 399 1403" stroke="#f5eddb" stroke-width="4" opacity=".34"/>
+        <path d="M300 1440 Q346 1430 405 1442 M316 1465 Q358 1455 389 1466" stroke="#dcebf0" stroke-width="5" opacity=".3"/>
+        <path d="M290 1500 Q341 1489 414 1503 M319 1530 Q359 1520 401 1534" stroke="#e5edf1" stroke-width="4" opacity=".24"/>
+        <path d="M304 1580 Q349 1569 397 1581 M333 1614 Q363 1607 412 1618" stroke="#d9e9ed" stroke-width="4" opacity=".2"/>
+        <path d="M321 1670 Q362 1658 411 1672 M286 1714 Q347 1700 394 1715" stroke="#d8e8ef" stroke-width="4" opacity=".18"/>
+      </g>
+      <!-- Subtle depth pools beneath the ice -->
+      <g fill="#203e62" opacity=".25">
+        <path d="M-18 1450 Q55 1425 121 1454 Q152 1470 198 1453 Q124 1493 54 1472Z"/>
+        <path d="M247 1550 Q323 1520 397 1551 Q433 1566 498 1540 Q434 1594 351 1572Z"/>
+        <path d="M-16 1772 Q73 1741 141 1774 Q177 1790 226 1766 Q146 1821 63 1795Z"/>
+        <path d="M245 1840 Q331 1805 405 1840 Q448 1858 500 1833 Q439 1884 352 1865Z"/>
+      </g>
+      <!-- Hairline cracks and branching fracture networks -->
+      <g fill="none" stroke="#d7e8ef" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity=".48">
+        <path d="M-10 1438 L65 1456 L112 1446 L155 1465 L202 1454 L244 1477 L286 1469"/>
+        <path d="M65 1456 L55 1484 L71 1503 M112 1446 L105 1423 L119 1405 M155 1465 L148 1492 L164 1511"/>
+        <path d="M286 1469 L315 1448 L353 1456 L394 1438 L490 1455"/>
+        <path d="M353 1456 L360 1486 L345 1507 M394 1438 L403 1415 L422 1400"/>
+        <path d="M-10 1604 L46 1590 L90 1604 L144 1589 L190 1608 L234 1597 L280 1612"/>
+        <path d="M46 1590 L39 1560 L56 1538 M144 1589 L135 1620 L151 1642 M234 1597 L244 1568 L262 1550"/>
+        <path d="M279 1612 L321 1594 L360 1605 L406 1586 L492 1604"/>
+        <path d="M360 1605 L369 1634 L353 1653 M406 1586 L416 1560 L436 1543"/>
+        <path d="M-10 1772 L48 1758 L100 1775 L146 1760 L198 1780 L248 1766 L300 1785 L350 1768 L490 1790"/>
+        <path d="M100 1775 L91 1807 L108 1826 M198 1780 L190 1749 L210 1728 M300 1785 L311 1816 L296 1837"/>
+      </g>
+      <g fill="none" stroke="#a9c8dc" stroke-width="1.5" opacity=".5">
+        <path d="M0 1515 Q42 1504 83 1518 T166 1516 M220 1530 Q271 1518 317 1530 T480 1524"/>
+        <path d="M0 1682 Q44 1671 92 1685 T187 1681 M238 1697 Q292 1684 344 1699 T480 1692"/>
+        <path d="M15 1864 Q63 1851 112 1865 T207 1861 M264 1880 Q320 1866 371 1882 T480 1876"/>
+      </g>
+      <!-- Floating frost and powdered snow on the ice -->
+      <g fill="#eaf3f5">
+        <ellipse cx="48" cy="1382" rx="31" ry="3" opacity=".24"/><ellipse cx="188" cy="1406" rx="26" ry="2.5" opacity=".19"/><ellipse cx="442" cy="1378" rx="20" ry="2.5" opacity=".2"/>
+        <ellipse cx="71" cy="1532" rx="35" ry="3" opacity=".16"/><ellipse cx="422" cy="1500" rx="27" ry="2.4" opacity=".17"/>
+        <ellipse cx="163" cy="1690" rx="39" ry="3" opacity=".13"/><ellipse cx="345" cy="1763" rx="33" ry="3" opacity=".13"/>
+        <circle cx="29" cy="1478" r="2" opacity=".35"/><circle cx="230" cy="1518" r="1.8" opacity=".3"/><circle cx="451" cy="1650" r="2" opacity=".26"/>
+        <circle cx="96" cy="1740" r="1.6" opacity=".25"/><circle cx="277" cy="1846" r="2" opacity=".2"/><circle cx="392" cy="1901" r="1.5" opacity=".22"/>
+      </g>
+    </g>
+
+    <!-- Foreground snow shelf and small ice shelves -->
+    <path d="M0 1880 Q52 1857 104 1878 T208 1871 Q274 1858 326 1880 T480 1868 V1920 H0Z" fill="#b5cad9" opacity=".26"/>
+    <path d="M0 1888 Q52 1871 105 1889 T208 1882 Q276 1871 326 1891 T480 1880" fill="none" stroke="#e7f0f1" stroke-width="4" opacity=".42"/>
+
+    <!-- Falling snow, varied in size and depth -->
+    <g fill="#f4f8fb">
+      <circle cx="24" cy="132" r="2.1" opacity=".7"/><circle cx="121" cy="220" r="1.6" opacity=".58"/><circle cx="205" cy="84" r="1.8" opacity=".6"/>
+      <circle cx="462" cy="168" r="2.2" opacity=".65"/><circle cx="75" cy="374" r="2.4" opacity=".55"/><circle cx="178" cy="435" r="1.7" opacity=".52"/>
+      <circle cx="305" cy="394" r="2" opacity=".58"/><circle cx="445" cy="486" r="1.6" opacity=".5"/><circle cx="28" cy="604" r="2.3" opacity=".56"/>
+      <circle cx="98" cy="690" r="1.8" opacity=".5"/><circle cx="203" cy="766" r="2.2" opacity=".48"/><circle cx="386" cy="718" r="1.8" opacity=".55"/>
+      <circle cx="459" cy="830" r="2.4" opacity=".5"/><circle cx="51" cy="887" r="1.7" opacity=".45"/><circle cx="155" cy="954" r="2.1" opacity=".5"/>
+      <circle cx="282" cy="894" r="1.7" opacity=".47"/><circle cx="425" cy="1030" r="2.1" opacity=".55"/><circle cx="34" cy="1092" r="2.2" opacity=".5"/>
+      <circle cx="115" cy="1174" r="1.8" opacity=".58"/><circle cx="378" cy="1162" r="2.2" opacity=".5"/><circle cx="465" cy="1240" r="1.8" opacity=".55"/>
+      <circle cx="62" cy="1272" r="2.4" opacity=".54"/><circle cx="183" cy="1368" r="1.5" opacity=".48"/><circle cx="270" cy="1286" r="1.8" opacity=".5"/>
+      <circle cx="446" cy="1445" r="2" opacity=".45"/><circle cx="32" cy="1585" r="1.7" opacity=".42"/><circle cx="229" cy="1660" r="1.8" opacity=".38"/>
+      <circle cx="402" cy="1730" r="2.1" opacity=".4"/><circle cx="104" cy="1820" r="1.7" opacity=".36"/><circle cx="326" cy="1888" r="2" opacity=".38"/>
+    </g>
+    <g stroke="#f6f9fc" stroke-width="2" stroke-linecap="round" opacity=".45">
+      <path d="M144 300 l-5 10 M352 420 l-4 9 M20 760 l-4 10 M315 680 l-5 10 M440 960 l-4 9 M88 1030 l-5 10 M244 1190 l-4 9 M409 1290 l-5 10 M145 1495 l-4 9 M362 1788 l-5 10"/>
+    </g>
+  </g>
+</svg>

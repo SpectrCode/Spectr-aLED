@@ -1,0 +1,121 @@
+{
+  "_comment": "Single source of design tokens (roadmap 4.1/4.2). Consumed by tools/gen_theme.py -> Theme.qml + qss/*. Do NOT hand-edit generated files.",
+  "color": {
+    "bg":            { "dark": "#1a1b26", "light": "#f4f5fb" },
+    "bg-elevated":   { "dark": "#24283b", "light": "#ffffff" },
+    "bg-hover":      { "dark": "#2f3349", "light": "#e9ebf5" },
+    "border":        { "dark": "#414868", "light": "#cdd2e8" },
+    "chrome-bg":     { "dark": "#05060a", "light": "#171922" },
+    "chrome-text":   { "dark": "#8f97bd", "light": "#c3c9e0" },
+    "text-main":     { "dark": "#c0caf5", "light": "#2a2e44" },
+    "text-dim":      { "dark": "#777c9e", "light": "#6b7194" },
+    "accent":        { "dark": "#7aa2f7", "light": "#4c74d6" },
+    "accent-hover":  { "dark": "#9db8ff", "light": "#6b8fe0" },
+    "secondary":     { "dark": "#7dcfff", "light": "#3fa0d8" },
+    "violet":        { "dark": "#bb9af7", "light": "#7c56c8" },
+    "hero-top":      { "dark": "#ff232a4d", "light": "#ffdee6f8" },
+    "hero-mid":      { "dark": "#ff1e2136", "light": "#fff0f2fb" },
+    "rail-start":    { "dark": "#ff242b45", "light": "#ffffffff" },
+    "rail-end":      { "dark": "#ff1e2030", "light": "#fff1f3fa" },
+    "scrim-a":       { "dark": "#66101220", "light": "#55c8cfe2" },
+    "scrim-b":       { "dark": "#cc101220", "light": "#99c8cfe2" },
+    "success":       { "dark": "#9ece6a", "light": "#56912b" },
+    "warning":       { "dark": "#e0af68", "light": "#a06e1a" },
+    "error":         { "dark": "#f7768e", "light": "#c9425c" },
+    "shadow":        { "dark": "#73000000", "light": "#1e14193c" }
+  },
+  "radius": {
+    "sm": 6, "md": 12, "lg": 16, "pill": 999
+  },
+  "space": { "xs": 4, "s": 8, "m": 12, "l": 16, "xl": 24 },
+  "page": { "pad": 20 },
+  "gradient": {
+    "_comment": "D0.1/D7.2 landing gradients: stops reference token names (camelCase); preset overrides resolve through Theme._col.",
+    "hero": [
+      { "pos": 0.0, "t": "hero-top" },
+      { "pos": 0.55, "t": "hero-mid" },
+      { "pos": 1.0, "t": "bg" }
+    ],
+    "accentFade": [
+      { "pos": 0.0, "t": "accent" },
+      { "pos": 1.0, "t": "accent", "a": 0 }
+    ],
+    "rail": [
+      { "pos": 0.0, "t": "rail-start" },
+      { "pos": 1.0, "t": "rail-end" }
+    ],
+    "track": [
+      { "pos": 0.0, "t": "accent" },
+      { "pos": 1.0, "t": "secondary" }
+    ],
+    "scrim": [
+      { "pos": 0.0, "t": "scrim-a" },
+      { "pos": 1.0, "t": "scrim-b" }
+    ]
+  },
+  "sectionAccent": {
+    "_comment": "D0.1 per-section identity color (page id -> dark/light pair).",
+    "capture":     { "dark": "#7aa2f7", "light": "#4c74d6" },
+    "sdr":         { "dark": "#7aa2f7", "light": "#4c74d6" },
+    "hdr":         { "dark": "#bb9af7", "light": "#7c56c8" },
+    "gamma":       { "dark": "#9ece6a", "light": "#56912b" },
+    "hdrpq":       { "dark": "#2ac3de", "light": "#1a7f97" },
+    "calibration": { "dark": "#e0af68", "light": "#a06e1a" },
+    "mapping":     { "dark": "#7aa2f7", "light": "#4c74d6" },
+    "wled":        { "dark": "#7dcfff", "light": "#1f7fb0" },
+    "power":       { "dark": "#e0af68", "light": "#a06e1a" },
+    "settings":    { "dark": "#777c9e", "light": "#6b7194" },
+    "info":        { "dark": "#bb9af7", "light": "#7c56c8" },
+    "thermal":     { "dark": "#f7768e", "light": "#c9425c" }
+  },
+  "type": { "hero": 34, "h1": 22, "h2": 16, "body": 13, "caption": 11 },
+  "elevation": {
+    "1": { "y": 1, "blur": 6,  "alpha": 0.20 },
+    "2": { "y": 4, "blur": 14, "alpha": 0.28 },
+    "3": { "y": 10, "blur": 26, "alpha": 0.36 },
+    "glow": { "blur": 0.45, "alpha": 0.55 }
+  },
+  "focus": { "color": { "dark": "#7aa2f7", "light": "#4c74d6" }, "width": 2 },
+  "backdrop": {
+    "_comment": "D0.1/D2 mesh-backdrop palette (used by BackdropMesh + grain textures).",
+    "meshDark":  ["#2d3566", "#1b4a5c", "#3a2a5a"],
+    "meshLight": ["#d4dcf5", "#cdeef5", "#e6dcf5"],
+    "grainAlphaDark": 5,
+    "grainAlphaLight": 8
+  },
+  "aura": {
+    "_comment": "D9 page shader aura (Spectr/PageAura.qml -> ShaderEffect). v = variant key -> qml/shaders/aura_<v>.qsb; c1 optional primary tint (defaults to sectionAccent(page)); c2 = secondary tint; p = [intensity, density, speed, twist] fed to the shader. Every page shares the Info drift wash (same shader + tints everywhere); per-page hue identity stays in the header accent/chip. Override key \"aura.<page>\" can still restore a per-page variant.",
+    "variants": {
+      "capture":     { "v": "drift",   "c1": { "dark": "#bb9af7", "light": "#7c56c8" }, "c2": { "dark": "#2ac3de", "light": "#1a7f97" }, "p": [1.05, 1.0, 1.0, 0.0] },
+      "sdr":         { "v": "drift",   "c1": { "dark": "#bb9af7", "light": "#7c56c8" }, "c2": { "dark": "#2ac3de", "light": "#1a7f97" }, "p": [1.05, 1.0, 1.0, 0.0] },
+      "hdr":         { "v": "drift",   "c1": { "dark": "#bb9af7", "light": "#7c56c8" }, "c2": { "dark": "#2ac3de", "light": "#1a7f97" }, "p": [1.05, 1.0, 1.0, 0.0] },
+      "gamma":       { "v": "drift",   "c1": { "dark": "#bb9af7", "light": "#7c56c8" }, "c2": { "dark": "#2ac3de", "light": "#1a7f97" }, "p": [1.05, 1.0, 1.0, 0.0] },
+      "hdrpq":       { "v": "drift",   "c1": { "dark": "#bb9af7", "light": "#7c56c8" }, "c2": { "dark": "#2ac3de", "light": "#1a7f97" }, "p": [1.05, 1.0, 1.0, 0.0] },
+      "calibration": { "v": "drift",   "c1": { "dark": "#bb9af7", "light": "#7c56c8" }, "c2": { "dark": "#2ac3de", "light": "#1a7f97" }, "p": [1.05, 1.0, 1.0, 0.0] },
+      "mapping":     { "v": "drift",   "c1": { "dark": "#bb9af7", "light": "#7c56c8" }, "c2": { "dark": "#2ac3de", "light": "#1a7f97" }, "p": [1.05, 1.0, 1.0, 0.0] },
+      "wled":        { "v": "drift",   "c1": { "dark": "#bb9af7", "light": "#7c56c8" }, "c2": { "dark": "#2ac3de", "light": "#1a7f97" }, "p": [1.05, 1.0, 1.0, 0.0] },
+      "power":       { "v": "drift",   "c1": { "dark": "#bb9af7", "light": "#7c56c8" }, "c2": { "dark": "#2ac3de", "light": "#1a7f97" }, "p": [1.05, 1.0, 1.0, 0.0] },
+      "settings":    { "v": "drift",   "c1": { "dark": "#bb9af7", "light": "#7c56c8" }, "c2": { "dark": "#2ac3de", "light": "#1a7f97" }, "p": [1.05, 1.0, 1.0, 0.0] },
+      "info":        { "v": "drift",   "c1": { "dark": "#bb9af7", "light": "#7c56c8" }, "c2": { "dark": "#2ac3de", "light": "#1a7f97" }, "p": [1.05, 1.0, 1.0, 0.0] }
+    }
+  },
+
+  "font": {
+    "ui": "Inter",
+    "uiFallback": "Segoe UI Variable Text, Segoe UI",
+    "mono": "Cascadia Mono",
+    "monoFallback": "Consolas",
+    "sizeBody": 13,
+    "sizeHeading": 15
+  },
+  "motion": {
+    "durFast": 80,
+    "durBase": 120,
+    "durSlow": 220,
+    "durWindow": 160,
+    "durStagger": 30,
+    "easingDefault": "OutCubic",
+    "easingEmphatic": "OutExpo"
+  },
+  "navRail": { "expanded": 232, "collapsed": 64 }
+}
