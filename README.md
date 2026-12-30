@@ -109,9 +109,9 @@ Apache 2.0 • Windows • Python 3.10+ • DirectX 11 • HDR
 
  ---
  
-  ## Tkinter GUI
+  ## PySide6 GUI
 
-<img width="1280" height="865" alt="Gui" src="https://github.com/user-attachments/assets/797141ae-2140-42b1-ba73-dc023d7f0454" />
+<img width="1280" height="976" alt="ps6" src="https://github.com/user-attachments/assets/2c4be43c-6a3e-4d51-aba0-0ba271491ec1" />
 
 
 
