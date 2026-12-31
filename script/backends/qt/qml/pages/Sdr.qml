@@ -223,12 +223,6 @@ objectName: "pageGutter"
                     font.pixelSize: Theme.sizeBody
                     font.family: Theme.monoFamily
                 }
-                FieldLabel {
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: bridge.L["·  "] + bridge.gammaModeLabel(bridge.getText(
-                        stream === 1 ? "custom_gamma_rgb_mode1" : "custom_gamma_rgb_mode2"))
-                          + " (edit on page 4)"
-                }
             }
             AppSlider {
                 width: parent.width
