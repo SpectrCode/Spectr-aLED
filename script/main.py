@@ -6,6 +6,16 @@ Combines all modules and launches the application"
 import sys
 import os
 
+# Windowless exe launched without a console (double-click) gets sys.stderr
+# None; PySide6's Qt message handler writes every qWarning to sys.stderr and
+# raises AttributeError into the CALLING code on None ("NoneType has no
+# attribute 'write'") - which silently killed the tray SVG renderer and the
+# tray restyle slot. Route both streams to devnull before any Qt import.
+if sys.stdout is None:
+    sys.stdout = open(os.devnull, "w", encoding="utf-8")
+if sys.stderr is None:
+    sys.stderr = open(os.devnull, "w", encoding="utf-8")
+
 # Add current directory to path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
