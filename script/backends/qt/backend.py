@@ -961,7 +961,7 @@ class QtBackend:
             return (f"qlineargradient(x1:0, y1:0, x2:1, y2:0,"
                     f" stop:0 {base}, 255),"
                     f" stop:0.55 {base}, 115),"
-                    f" stop:1 {base}, 0)")
+                    f" stop:1 {base}, 0))")
 
         card_fill = QColor(panel)
         card_fill.setAlpha(_tray_menu_class().FILL_ALPHA if glass else 255)
