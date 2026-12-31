@@ -94,7 +94,7 @@
     </radialGradient>
     <filter id="blur24" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="24"/></filter>
     <filter id="blur8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
-    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/><feOffset dy="8" result="o"/><feComponentTransfer><feFuncA type="linear" slope=".32"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    
     <clipPath id="lakeClip"><path d="M0 1320 C72 1302 133 1324 207 1312 C296 1298 374 1320 480 1304 V1920 H0Z"/></clipPath>
     <clipPath id="sceneClip"><rect width="480" height="1920"/></clipPath>
     <g id="pine">
@@ -182,7 +182,7 @@
     <ellipse cx="246" cy="1152" rx="82" ry="58" fill="url(#windowGlow)" filter="url(#blur8)"/>
 
     <!-- Wooden cabin, set into the snowy clearing -->
-    <g filter="url(#softShadow)">
+    <g>
       <!-- chimney and smoke -->
       <path d="M294 1012 L316 1012 L316 1070 L294 1070Z" fill="#3a3e4b"/>
       <path d="M299 1014 L305 1014 L305 1068 L299 1068Z" fill="#687381" opacity=".55"/>
