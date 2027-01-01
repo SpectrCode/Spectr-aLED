@@ -1,0 +1,21 @@
+Microsoft Visual C++ Runtime Components
+
+Дистрибутив содержит бинарные компоненты Microsoft Visual C++ runtime:
+VCRUNTIME140.dll, VCRUNTIME140_1.dll, MSVCP140.dll, MSVCP140_1.dll,
+MSVCP140_2.dll, а также компоненты Universal CRT (ucrtbase.dll,
+api-ms-win-*.dll).
+
+Это НЕ open source. Распространение этих файлов в составе приложения
+разрешено условиями редистрибуции Microsoft (Microsoft Software License
+Terms для Visual Studio / Windows SDK), при условии наличия у собирающей
+стороны прав на использование Visual Studio / Build Tools (Visual Studio
+Community бесплатен для большинства сценариев).
+
+Официальные условия редистрибуции:
+https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution
+https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist
+
+Исходники C++ стандартной библиотеки (для справки, не бинарники):
+https://github.com/microsoft/STL (Apache-2.0 WITH LLVM-exception).
+
+© Microsoft Corporation. Все права Microsoft защищены.

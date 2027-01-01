@@ -33,6 +33,16 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 Source: "..\dist\Spectr_aLED\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+; License-compliance bundle: full texts under {app}\LICENSES; the NOTICE file,
+; the third-party notices and the Apache license text (renamed LICENSE) at the
+; install root (NOTICE and the notices file are excluded from the LICENSES
+; copy so nothing ships twice).
+Source: "..\LICENSES\*"; DestDir: "{app}\LICENSES"; Flags: ignoreversion recursesubdirs createallsubdirs; Excludes: "NOTICE,THIRD-PARTY-NOTICES.txt"
+Source: "..\LICENSES\THIRD-PARTY-NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\LICENSES\NOTICE"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\LICENSES\Apache-2.0.txt"; DestName: "LICENSE"; DestDir: "{app}"; Flags: ignoreversion
+; NOTE: if a EULA/LicenseFile is ever added, it MUST NOT restrict LGPL rights
+; over Qt/pystray (see LICENSES\THIRD-PARTY-NOTICES.txt, LGPLv3 s.4).
 
 [Icons]
 Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"

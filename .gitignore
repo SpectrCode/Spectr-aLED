@@ -2,23 +2,24 @@
 __pycache__/
 *.py[cod]
 venv/
+
+# Tool caches
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .benchmarks/
 
-# Build outputs
-build/cmake-dll/
+# Build outputs (build/ holds hand-written installer.iss / *.spec sources)
 build/Spectr_aLED/
+build/Spectr_tray_dbg/
+build/Spectr_probe/
+build/cmake-dll/
 dist/
+release-1.1/
+
+# Packaging artifacts
+*.rar
 Spectr_aLED_Setup.exe
 
-# Native DLL build outputs (sources *.cpp/*.h/CMakeLists.txt are tracked)
-dll/*.dll
-dll/*.obj
-dll/*.lib
-dll/*.exp
-
-# Scratch / session files
+# Scratch
 _probe/
-mapping_data.json

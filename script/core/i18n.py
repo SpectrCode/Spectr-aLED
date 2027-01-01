@@ -490,6 +490,26 @@ _UK = {
     "Config:": "Конфіг.:",
     "Click to copy full diagnostics": "Клікніть, щоб скопіювати всю діагностику",
     "GPU screen-to-LED pipeline": "Конвеєр GPU екран→LED",
+    # license notices on the Info page (LGPLv3 §4 c prominent notice)
+    "Qt / LGPL": "Qt / LGPL",
+    "This product uses the Qt toolkit (Qt 6 / PySide6), © The Qt Company Ltd. and contributors, distributed under the GNU Lesser General Public License version 3 (LGPLv3). Full license texts and Qt third-party notices: LICENSES folder of the installation directory.":
+        "Цей продукт використовує набір інструментів Qt (Qt 6 / PySide6), "
+        "© The Qt Company Ltd. та контрибʼютори, поширюється за ліцензією "
+        "GNU Lesser General Public License версії 3 (LGPLv3). Повні тексти "
+        "ліцензій і нотатки про сторонні компоненти Qt — у папці LICENSES "
+        "каталога встановлення.",
+    "You may replace the Qt libraries with your own interface-compatible Qt 6 build: they are shipped as separate shared libraries in the _internal/PySide6 folder of the installation directory.":
+        "Ви можете замінити бібліотеки Qt на власну сумісну за інтерфейсом "
+        "збірку Qt 6: вони постачаються окремими динамічними бібліотеками "
+        "у папці _internal/PySide6 каталога встановлення.",
+    "Corresponding sources of the LGPL libraries are available free of charge — see LICENSES/SOURCE_ACCESS.md.":
+        "Відповідні початкові коди LGPL-бібліотек доступні безкоштовно — "
+        "див. LICENSES/SOURCE_ACCESS.md.",
+    "License": "Ліцензія",
+    "Spectr aLED application code is distributed under the Apache License 2.0 (LICENSE, NOTICE). All third-party libraries keep their own licenses — see THIRD-PARTY-NOTICES.txt and the LICENSES folder.":
+        "Код застосунку Spectr aLED поширюється за ліцензією Apache License "
+        "2.0 (LICENSE, NOTICE). Усі сторонні бібліотеки зберігають власні "
+        "ліцензії — див. THIRD-PARTY-NOTICES.txt і папку LICENSES.",
 
     # ---- Qt misc ----
     "Type": "Тип",

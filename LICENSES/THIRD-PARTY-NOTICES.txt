@@ -1,0 +1,167 @@
+================================================================================
+Spectr aLED — THIRD-PARTY NOTICES
+================================================================================
+Composition and version audit date: 2026-12-31
+
+Delineation statement: the Spectr aLED application source code (Python
+scripts, native DLLs, resources and assets) is distributed under the Apache
+License 2.0 (full text: LICENSES\Apache-2.0.txt; see also LICENSES\NOTICE).
+All third-party components
+listed below are distributed under their own licenses; this notice neither
+modifies nor restricts those licenses.
+
+Full license texts are located in the LICENSES\ folder of the installation
+directory. The product is distributed over the network; the source forms of
+the LGPL libraries are available by the same means at no charge in accordance
+with LGPLv3 §6 / GPLv3 §6(d) — see LICENSES\SOURCE_ACCESS.md.
+
+--------------------------------------------------------------------------------
+1. Qt 6.11.2; Qt for Python: PySide6, PySide6-Essentials, PySide6-Addons,
+   shiboken6 6.11.2 (Qt6*.dll, pyside6*.abi3.dll, plugins, QML modules,
+   opengl32sw.dll)
+--------------------------------------------------------------------------------
+Copyright (C) The Qt Company Ltd. and other contributors.
+License: LGPL-3.0-only (selected from the Qt triple-licensed option:
+"LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only").
+Full text: LICENSES\LGPL-3.0-only.txt (the selected license); the alternative
+options of the Qt triple licensing and the full lists of Qt third-party
+components: https://www.qt.io/licensing/,
+https://doc.qt.io/qt-6/licenses-used-in-qt.html,
+https://doc.qt.io/qtforpython-6/licenses.html.
+Conspicuous notice of Qt use (LGPLv3 §4 c): this file and the LICENSES folder
+are included in the distribution.
+Swap-ability (LGPLv3 §4 d(1)): the Qt libraries are shipped as separate
+dynamic modules in the _internal\PySide6\ subdirectory of the installation
+directory; you may replace them with a compatible Qt 6.11.x build and
+reverse-engineer it to the extent permitted by LGPLv3.
+Sources of the exact version:
+  https://download.qt.io/archive/qt/6.11/6.11.2/  (qt-everywhere-src-6.11.2.tar.xz)
+  https://code.qt.io/cgit/pyside/pyside-setup.git/  (tag 6.11.2)
+  https://pypi.org/project/PySide6/6.11.2/
+Only LGPL-licensed Qt modules are included in the build (Core, Gui, Widgets,
+Qml, Quick, Svg, Network, OpenGL and the LGPL Quick submodules actually used
+by the app - QuickControls2, QuickTemplates2, QuickEffects, QuickLayouts,
+QuickShapes, plus QmlModels/QmlMeta/QmlWorkerScript); the GPL-only Quick 3D
+module and every other GPL-only module, as well as QtWebEngine, are excluded
+by the build script.
+
+--------------------------------------------------------------------------------
+2. pystray 0.19.5
+--------------------------------------------------------------------------------
+Copyright (C) Moses Palmer (https://github.com/moses-palmer/pystray).
+License: LGPL-3.0-only.
+License text: LICENSES\LGPL-3.0-only.txt (the alternative GPL-3.0-only
+option of the same licensing: LICENSES\GPL-3.0-only.txt).
+The library is unmodified; the application is a "work that uses the
+library". Sources of the exact version (pure Python — the wheel itself is
+the source):
+  https://pypi.org/project/pystray/0.19.5/
+  https://github.com/moses-palmer/pystray
+
+--------------------------------------------------------------------------------
+3. six 1.17.0
+--------------------------------------------------------------------------------
+Copyright (c) Benjamin Peterson.
+License: MIT. Full text: LICENSES\six-MIT.txt.
+  https://pypi.org/project/six/1.17.0/
+
+--------------------------------------------------------------------------------
+4. Python 3.10.16 (interpreter and standard library, including Tkinter)
+--------------------------------------------------------------------------------
+Copyright (C) Python Software Foundation.
+License: PSF-2.0. Full text: LICENSES\Python-PSF-2.0.txt;
+bundled-component notices: LICENSES\CPython-Misc-ACKS.txt.
+  https://www.python.org/ftp/python/3.10.16/Python-3.10.16.tar.xz
+Includes bundled components:
+  - OpenSSL 1.1.1n (libssl-1_1.dll, libcrypto-1_1.dll)
+    Copyright (C) 1995-2022 The OpenSSL Project Authors; OpenSSL + SSLeay
+    (dual license): LICENSES\OpenSSL-1.1.1n.txt;
+    https://github.com/openssl/openssl/tree/OpenSSL_1_1_1n
+  - Tcl/Tk 8.6.12 (tcl86t.dll, tk86t.dll)
+    Copyright (C) 1988-2022 Tcl/Tk authors; TCL license (BSD-like), terms:
+    https://www.tcl.tk/software/tcltk/license.html (license.terms in the
+    source archive);
+    https://sourceforge.net/projects/tcl/files/Tcl/8.6.12/
+  - SQLite 3.37.2 — public domain, no license text applies
+    (https://sqlite.org/copyright.html);
+    the sqlite3 module is excluded from the current build.
+  - zlib — Copyright (C) 1995-2024 Jean-loup Gailly and Mark Adler;
+    Zlib license: LICENSES\zlib.txt.
+  - libffi — MIT: LICENSES\libffi-MIT.txt.
+  - expat 2.6.4 — Copyright (C) Thomson Reuters; MIT: LICENSES\expat-MIT.txt.
+
+--------------------------------------------------------------------------------
+5. NumPy 1.24.3
+--------------------------------------------------------------------------------
+Copyright (C) 2005-2022 NumPy Developers.
+License: BSD-3-Clause; the binary wheel includes bundled components
+(OpenBLAS/LAPACK) listed in the "This binary distribution of NumPy also
+bundles..." section of LICENSES\numpy-BSD-3.txt; the source-bundle list:
+LICENSES\numpy-licenses-bundled.txt.
+  https://pypi.org/project/numpy/1.24.3/
+  https://github.com/numpy/numpy/tree/v1.24.3
+
+--------------------------------------------------------------------------------
+6. Pillow (PIL) 9.5.0
+--------------------------------------------------------------------------------
+Copyright (C) 1997-2011 Secret Labs AB; Copyright (C) 1995-2011 Fredrik
+Lundh; Copyright (C) 2010 Jeffrey Clark.
+License: MIT-CMU (historically labeled HPND; the text is the same, OSI
+certified MIT-CMU on 2024-09-20). Full text: LICENSES\Pillow-MIT-CMU.txt.
+  https://pypi.org/project/Pillow/9.5.0/
+  https://github.com/python-pillow/Pillow/tree/9.5.0
+
+--------------------------------------------------------------------------------
+7. OpenCV 4.8.0 (opencv-python 4.8.0.74 package, cv2.pyd)
+--------------------------------------------------------------------------------
+Copyright (C) 2000-2022 Intel Corporation; Copyright (C) 2009-2015 Willow
+Garage, Inc.; Copyright (C) 2014-2022 NVIDIA Corporation; Copyright (C)
+2019-2022 Advanced Micro Devices, Inc.; and other OpenCV contributors —
+third party copyrights are property of their respective owners.
+License: Apache-2.0 for OpenCV; MIT for the package wrapper scripts
+(Copyright (c) Olli-Pekka Heinisuo). The full roll of OpenCV third-party
+components (libjpeg-turbo, libpng, libwebp, protobuf, openexr, etc.,
+~50 entries in total) is distributed as is and is mandatory:
+LICENSES\OpenCV-3RD-PARTY.txt, LICENSES\opencv-python-MIT.txt,
+LICENSES\Apache-2.0.txt.
+Note: the FFmpeg video-codec binary (opencv_videoio_ffmpeg*.dll,
+LGPL-2.1) is excluded from the distribution (capture/codec functions are
+not used), so no obligations arise with respect to it.
+  https://github.com/opencv/opencv/tree/4.8.0
+  https://pypi.org/project/opencv-python/4.8.0.74/
+
+--------------------------------------------------------------------------------
+8. Microsoft Visual C++ runtime and Universal CRT components
+   (VCRUNTIME140.dll, VCRUNTIME140_1.dll, MSVCP140*.dll, ucrtbase.dll,
+   api-ms-win-*.dll)
+--------------------------------------------------------------------------------
+Copyright (C) Microsoft Corporation. All Microsoft rights reserved.
+These are NOT open source; distribution as part of the application is
+permitted under the Microsoft redistribution terms (Visual Studio /
+Windows SDK) — notice: LICENSES\Microsoft-VC-runtime-notice.txt.
+  https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution
+
+--------------------------------------------------------------------------------
+9. First-party components
+--------------------------------------------------------------------------------
+Spectr aLED: Python code, dll\capture_bridge.dll, dll\spectr_proc.dll,
+img\ assets, resources and QML/QSS ,
+Apache License 2.0 (text: LICENSES\Apache-2.0.txt, notice: LICENSES\NOTICE).
+
+--------------------------------------------------------------------------------
+Build tools (NOT included in the distribution)
+--------------------------------------------------------------------------------
+PyInstaller 6.15.0 — GPL-2.0-or-later WITH Bootloader-exception: the
+exception explicitly allows distributing the built exe under any license
+without additional obligations. Inno Setup — BSD-like license, not included
+in the product. pytest/mypy/ruff/pyright — dev tools, not distributed.
+
+--------------------------------------------------------------------------------
+Contacts and source availability
+--------------------------------------------------------------------------------
+The product distribution location and the free equivalent sources of the
+LGPL components (Qt 6.11.2, pystray 0.19.5) — in accordance with LGPLv3 §6 /
+GPLv3 §6(d), including the detailed link matrix — see LICENSES\SOURCE_ACCESS.md.
+
+This file and the LICENSES folder are the complete licensing record of the
+distribution; full license texts are in LICENSES\.

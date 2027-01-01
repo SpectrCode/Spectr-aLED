@@ -223,5 +223,70 @@ objectName: "pageGutter"
                 }
             }
         }
+
+        // LGPLv3 §4 c prominent Qt notice + DLL replacement right
+        // (LICENSE_AUDIT.md 7.3; keep in sync with THIRD-PARTY-NOTICES.txt).
+        RevealItem {
+            revealIndex: 6
+            width: col.width
+            height: lgplCard.height
+            AppCard {
+                id: lgplCard
+                title: bridge.L["Qt / LGPL"]
+                iconName: "shield"
+                accent: Theme.accent
+                cardWidth: col.width
+                Column {
+                    width: parent.width
+                    spacing: Theme.space_s
+                    Text {
+                        width: parent.width
+                        wrapMode: Text.WordWrap
+                        color: Theme.textMain
+                        font.pixelSize: Theme.sizeBody
+                        font.family: Theme.fontFamily
+                        text: bridge.L["This product uses the Qt toolkit (Qt 6 / PySide6), © The Qt Company Ltd. and contributors, distributed under the GNU Lesser General Public License version 3 (LGPLv3). Full license texts and Qt third-party notices: LICENSES folder of the installation directory."]
+                    }
+                    Text {
+                        width: parent.width
+                        wrapMode: Text.WordWrap
+                        color: Theme.textMain
+                        font.pixelSize: Theme.sizeBody
+                        font.family: Theme.fontFamily
+                        font.weight: Font.DemiBold
+                        text: bridge.L["You may replace the Qt libraries with your own interface-compatible Qt 6 build: they are shipped as separate shared libraries in the _internal/PySide6 folder of the installation directory."]
+                    }
+                    Text {
+                        width: parent.width
+                        wrapMode: Text.WordWrap
+                        color: Theme.textDim
+                        font.pixelSize: Theme.sizeBody
+                        font.family: Theme.fontFamily
+                        text: bridge.L["Corresponding sources of the LGPL libraries are available free of charge — see LICENSES/SOURCE_ACCESS.md."]
+                    }
+                }
+            }
+        }
+
+        // License split: app code Apache-2.0, third parties keep their own.
+        RevealItem {
+            revealIndex: 7
+            width: col.width
+            height: licCard.height
+            AppCard {
+                id: licCard
+                title: bridge.L["License"]
+                iconName: "book"
+                cardWidth: col.width
+                Text {
+                    width: parent.width
+                    wrapMode: Text.WordWrap
+                    color: Theme.textMain
+                    font.pixelSize: Theme.sizeBody
+                    font.family: Theme.fontFamily
+                    text: bridge.L["Spectr aLED application code is distributed under the Apache License 2.0 (LICENSE, NOTICE). All third-party libraries keep their own licenses — see THIRD-PARTY-NOTICES.txt and the LICENSES folder."]
+                }
+            }
+        }
     }
 }

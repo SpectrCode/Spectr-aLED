@@ -1,0 +1,12 @@
+Spectr_aLED
+Copyright 2026 Spectr_aLED 
+
+This product includes third-party software distributed under its own
+licenses (see THIRD-PARTY-NOTICES.txt and the LICENSES folder).
+
+The full license texts and third-party copyright notices are located in the
+LICENSES folder of the installation directory.
+
+Sources of the LGPL components (Qt 6.11.2, pystray 0.19.5) are available free
+of charge in accordance with LGPLv3 §6 / GPLv3 §6(d) — see
+LICENSES/SOURCE_ACCESS.md.
